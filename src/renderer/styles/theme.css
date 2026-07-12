@@ -1,0 +1,92 @@
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/archivo-black.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/space-mono-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/space-mono-bold.woff2') format('woff2');
+}
+
+:root {
+  --color-bg: #1a1a1a;
+  --color-bg-deep: #0e0c0b;
+  --color-paper: #dcc9a9;
+  --color-paper-dim: #c7b28d;
+  --color-ink: #241f1a;
+  --color-accent: #b83a2d;
+  --color-accent-dim: #8f2d22;
+  --color-olive: #4e6851;
+  --color-olive-dim: #3c5140;
+  --color-hairline: rgba(220, 201, 169, 0.25);
+
+  --font-display: 'Archivo Black', 'Arial Black', sans-serif;
+  --font-body: 'Space Mono', ui-monospace, monospace;
+
+  --border-width: 3px;
+  --shadow-offset: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-paper);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(220, 201, 169, 0.05) 1px, transparent 0);
+  background-size: 4px 4px;
+  overflow: hidden;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-deep);
+  border: 2px solid var(--color-bg);
+}

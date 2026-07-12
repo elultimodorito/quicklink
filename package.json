@@ -1,0 +1,63 @@
+{
+  "name": "quicklink",
+  "version": "1.0.0",
+  "description": "Gestor retro de AppImages para Linux: crea accesos directos, íconos y actualizaciones sin salir de la app.",
+  "author": {
+    "name": "QuickLink Contributors",
+    "email": "cristianjosue0609@gmail.com"
+  },
+  "homepage": "https://github.com/quicklink-app/quicklink",
+  "license": "MIT",
+  "main": "./out/main/index.js",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "dist": "npm run typecheck && npm run build && electron-builder --linux",
+    "start": "electron-vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^5.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.6"
+  },
+  "build": {
+    "appId": "com.quicklink.app",
+    "productName": "QuickLink",
+    "copyright": "Copyright © 2026 QuickLink Contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": ["AppImage", "rpm"],
+      "category": "Utility",
+      "icon": "build/icons",
+      "executableName": "quicklink",
+      "description": "Gestor retro de AppImages para Linux"
+    },
+    "rpm": {
+      "depends": [
+        "gtk3",
+        "libnotify",
+        "nss",
+        "libXScrnSaver",
+        "(libXtst or libXtst6)",
+        "xdg-utils",
+        "at-spi2-core",
+        "(libuuid or libuuid1)",
+        "fuse-libs"
+      ]
+    }
+  }
+}

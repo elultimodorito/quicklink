@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.tsbuildinfo
+.claude
